@@ -25,14 +25,15 @@
                         <span id="post-modified-badge" class="badge bg-info ms-2" style="display:none;">수정됨</span>
                     </small>
                 </div>
-                <div id="post-actions" style="display:none;">
+                <div id="post-actions">
                     <button class="btn btn-sm btn-outline-warning" id="bookmark-btn" style="display:none;">
                         <i class="bi bi-bookmark"></i>
                     </button>
-                    <a th:href="@{/posts/{id}/edit(id=${postId})}" class="btn btn-sm btn-warning">
+                    <a th:href="@{/posts/{id}/edit(id=${postId})}" class="btn btn-sm btn-warning"
+                       id="edit-btn" style="display:none;">
                         <i class="bi bi-pencil"></i> 수정
                     </a>
-                    <button class="btn btn-sm btn-danger" id="delete-btn">
+                    <button class="btn btn-sm btn-danger" id="delete-btn" style="display:none;">
                         <i class="bi bi-trash"></i> 삭제
                     </button>
                 </div>
@@ -95,7 +96,8 @@
                     }
 
                     if (post.authorMe) {
-                        $('#post-actions').show();
+                        $('#edit-btn').show();
+                        $('#delete-btn').show();
                     }
 
                     if (isAuthenticated) {
