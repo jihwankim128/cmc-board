@@ -17,6 +17,10 @@ const CommentUI = {
     },
 
     bindCommentFocus() {
+        $('#comment-content').val('');
+        $('#comment-form-actions').hide();
+        $('#comment-content').blur();
+
         $('#comment-content').one('focus', function () {
             CommentAuth.checkAuthAndProceed(function () {
                 $('#comment-form-actions').show();
@@ -27,9 +31,6 @@ const CommentUI = {
     initEvents() {
         this.bindCommentFocus();
         $('#comment-cancel-btn').click(() => {
-            $('#comment-content').val('');
-            $('#comment-form-actions').hide();
-            $('#comment-content').blur();
             this.bindCommentFocus();
         });
 
@@ -39,8 +40,7 @@ const CommentUI = {
 
             CommentApi.createComment(postId, content)
                 .done(() => {
-                    $('#comment-content').val('');
-                    $('#comment-form-actions').hide();
+                    this.bindCommentFocus();
                     this.loadComments();
                 })
                 .fail((xhr) => {
