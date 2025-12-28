@@ -44,4 +44,18 @@ public class CommentDto {
                 comment.isModified()
         );
     }
+
+    public static CommentDto of(CommentEntity comment, UserDto author, String content) {
+        return new CommentDto(
+                comment.getId(),
+                comment.getPostId(),
+                comment.getParentId(),
+                comment.getDepth(),
+                author,
+                content,
+                comment.getCreatedAt(),
+                false,
+                false
+        );
+    }
 }
