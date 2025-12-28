@@ -85,7 +85,6 @@ public class CommentApiController implements CommentApiControllerDocs {
     @PreAuth(value = AuthRole.ANONYMOUS)
     public CommonResponse<List<CommentDto>> getComments(@PathVariable Long postId,
                                                         @UserPrincipal @Nullable Long viewerId) {
-        System.out.printf("userID = %d%n", viewerId);
         List<CommentDto> result = commentQuery.getComments(postId, viewerId);
         String message = messageSourceHelper.extractMessage(UPDATE_COMMENT_SUCCESS);
         return CommonResponse.ok(result, UPDATE_COMMENT_SUCCESS, message);

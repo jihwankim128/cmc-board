@@ -28,7 +28,7 @@ const CommentRender = {
 
     renderCommentContent(comment, isReply) {
         const prefix = isReply ? '<i class="bi bi-arrow-return-right me-2"></i>' : '';
-        const showReplyButton = comment.depth === 0;
+        const showReplyButton = comment.depth === 0 && comment.content !== '삭제된 댓글';
 
         return `
             <div class="d-flex justify-content-between align-items-start">

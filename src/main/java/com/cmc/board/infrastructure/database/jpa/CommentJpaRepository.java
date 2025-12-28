@@ -10,5 +10,5 @@ public interface CommentJpaRepository extends JpaRepository<CommentEntity, Long>
 
     Optional<CommentEntity> findByIdAndStatus(Long id, CommentStatus status);
 
-    List<CommentEntity> findAllByPostIdAndStatusOrderByIdDesc(Long postId, CommentStatus status);
+    List<CommentEntity> findAllByPostIdOrderByIdDesc(Long postId);
 }
