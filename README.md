@@ -16,6 +16,10 @@ copy .env.example .env  # Windows용 파일 복사 명령어
 docker-compose up -d
 
 (환경에 따라 환경 변수 수정 필요)
+
+기본으로 생성한 임의의 계정
+ID: test@mail.com
+PW: testPassword
 ```
 
 ---
@@ -50,11 +54,13 @@ docker-compose up -d
     * Spring Data JPA: ORM
     * Spring Security: Session Auth
     * Spring Bean Validation: Web Fast fail
+    * Spring ThymeLeaf: Spring Standard Web Model
 
 ### Test
 
 * JUnit: 자바 표준 단위 테스트
 * Mockito: 외부 의존성 없이 단위 테스트
+* PlayWright: E2E 테스트
 
 ### Database
 
@@ -71,6 +77,7 @@ docker-compose up -d
 * Lombok: Boilerplate 제거
 * Swagger: 문서화
 * Jacoco: 테스트 커버리지
+* ThymeLeaf Layout & Security: ThymeLeaf 개발 편의성
 * CheckStyle(고려): 협업 상황이 아니므로 보류
 
 ---
